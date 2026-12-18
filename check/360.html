@@ -8,17 +8,21 @@
   html,body{margin:0;padding:0;background:#9aa0a6}
   #wrap{display:flex;justify-content:center}
   iframe{display:block;width:360px;height:780px;border:0;background:#fff}
+  #pad{position:fixed;right:8px;bottom:8px;width:120px;height:56px;background:#8f969c;color:#d9dde0;font:11px sans-serif;display:flex;align-items:center;justify-content:center;border-radius:2px}
 </style>
 </head>
 <body>
 <div id="wrap"><iframe id="f" title="360px 검사"></iframe></div>
+<div id="pad">점검용 여백</div>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
-  var src = q.get('src') || 'index.html';
+  var src = q.get('src') || '../index.html';
   var h = q.get('h');
+  var w = q.get('w');
   var f = document.getElementById('f');
   if (h) f.style.height = h + 'px';
+  if (w) f.style.width = w + 'px';
   if (q.get('nobuster') !== '1') src += (src.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
   f.src = src;
 })();

@@ -159,7 +159,7 @@ table.tt td.tt-prog{white-space:pre-line;font-weight:600}
 .safety-body{padding:9px 12px;font-size:13.8px;line-height:1.62;color:var(--ink-2)}
 .safety-body ol{margin:0;padding-left:18px}
 .safety-body li + li{margin-top:4px}
-.chk{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer;user-select:none;min-height:32px}
+.chk{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer;user-select:none;min-height:40px}
 .chk input{position:absolute;opacity:0;width:0;height:0}
 .chk .box{width:23px;height:23px;border:1.5px solid #555;border-radius:2px;background:#fff;display:inline-block;position:relative;flex:none}
 .chk input:checked + .box{background:var(--blue);border-color:var(--blue)}
@@ -2061,6 +2061,14 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     $('toHomeLink').addEventListener('click', function () { showView('viewHome'); });
     $('lkBtn').addEventListener('click', lookupMine);
     $('lkPhone4').addEventListener('keydown', function (e) { if (e.key === 'Enter') lookupMine(); });
+
+    // 입력을 고치면 그 단계의 경고 문구를 지운다
+    document.addEventListener('input', function (ev) {
+      var sec = ev.target && ev.target.closest ? ev.target.closest('.step') : null;
+      if (!sec) return;
+      var st = $('st' + sec.getAttribute('data-step'));
+      if (st && st.textContent) { st.textContent = ''; st.className = 'stepstatus'; }
+    });
 
     // 생년월일: 숫자만 입력, 자리 수가 차면 다음 칸으로 이동, 8자리 붙여넣기 자동 분배
     ['fBirthY', 'fBirthM', 'fBirthD'].forEach(function (id) {
