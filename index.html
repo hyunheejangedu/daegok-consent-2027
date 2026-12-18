@@ -1706,7 +1706,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     h += '<h1 class="pg-title sm">초1, 2 맞춤형 교실 귀가 및 이용 서약서</h1>';
     h += '<table class="rt-header"><tr><th style="width:16mm">학생명</th><td>' + esc(d.name) + '</td><th style="width:16mm">보호자</th><td>' + esc(d.guardian) + '</td><th style="width:16mm">연락처</th><td>' + esc(d.phone) + '</td></tr></table>';
     h += '<div class="pg-notes" style="margin:1.2mm 0 1.6mm">※ 맞춤형교실 퇴실 후 학생에게 해당되는 귀가방법에 기입 해 주십시오.</div>';
-    h += '<table class="rt-print"><colgroup><col style="width:17mm"><col style="width:12mm">' + DAYS.map(function () { return '<col style="width:13mm">'; }).join('') + '<col style="width:42mm"><col style="width:22mm"></colgroup>';
+    h += '<table class="rt-print"><colgroup><col style="width:17mm">' + DAYS.map(function () { return '<col style="width:13.5mm">'; }).join('') + '<col style="width:38mm"><col style="width:24mm"></colgroup>';
     h += '<tr><th rowspan="2" class="mname">구분</th><th colspan="5" style="font-size:8.4pt">요일별 귀가 방법 및 희망 시각<br>※ 귀가방법별 해당 요일 체크(✓) 및 귀가 희망 시각 기재</th><th rowspan="2">동행자<br>성명 (연락처)</th><th rowspan="2">비고<br>(사유)</th></tr>';
     h += '<tr>' + DAYS.map(function (day) { return '<th class="dayh">' + day + '</th>'; }).join('') + '</tr>';
     var names = { '1': '①보호자<br>동행', '2': '②대리인<br>동행', '3': '③학원차<br>이용', '4': '④자율귀가<br><span style="font-size:7.2pt">(학생 스스로)</span>' };
