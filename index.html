@@ -283,8 +283,8 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 .rt-print td.ck{font-size:11pt;height:6.4mm}
 .rt-print td.tm{font-size:8.6pt;height:5.4mm}
 .rt-print th.dayh{width:12.5mm}
-.rt-print .side{width:32mm;font-size:7.8pt;line-height:1.45;padding:1mm;text-align:left;white-space:pre-line}
-.rt-print .side.notes{width:27mm}
+.rt-print .side{width:42mm;font-size:7.8pt;line-height:1.45;padding:1mm;text-align:left;white-space:pre-line}
+.rt-print .side.notes{width:22mm}
 .rt-special{font-size:8.6pt;margin-top:0}
 .rt-special th{width:30mm;line-height:1.35}
 .rt-special td{text-align:left;padding-left:2mm;white-space:pre-line}
@@ -1646,7 +1646,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     state.config.classes.forEach(function (cls) { h += ppTimetable(cls); });
     h += '<div class="pg-notes">' + state.config.notes.map(function (n) { return n ? '<div>' + esc(n) + '</div>' : ''; }).join('') + '</div>';
     // 참여 확인 표
-    h += '<table class="pp-check"><tr><th style="width:22mm">반</th>' + DAYS.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>';
+    h += '<table class="pp-check"><tr><th style="width:48mm">반</th>' + DAYS.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>';
     CODES.forEach(function (code, ci) {
       h += '<tr><td class="first">' + esc(state.config.checkLabels[ci]) + '</td>' + DAYS.map(function (day, di) {
         return '<td class="ck">' + (d.participate[code][di] ? '✓' : '') + '</td>';
@@ -1706,7 +1706,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     h += '<h1 class="pg-title sm">초1, 2 맞춤형 교실 귀가 및 이용 서약서</h1>';
     h += '<table class="rt-header"><tr><th style="width:16mm">학생명</th><td>' + esc(d.name) + '</td><th style="width:16mm">보호자</th><td>' + esc(d.guardian) + '</td><th style="width:16mm">연락처</th><td>' + esc(d.phone) + '</td></tr></table>';
     h += '<div class="pg-notes" style="margin:1.2mm 0 1.6mm">※ 맞춤형교실 퇴실 후 학생에게 해당되는 귀가방법에 기입 해 주십시오.</div>';
-    h += '<table class="rt-print"><colgroup><col style="width:17mm"><col style="width:12mm">' + DAYS.map(function () { return '<col style="width:13mm">'; }).join('') + '<col style="width:36mm"><col style="width:27mm"></colgroup>';
+    h += '<table class="rt-print"><colgroup><col style="width:17mm"><col style="width:12mm">' + DAYS.map(function () { return '<col style="width:13mm">'; }).join('') + '<col style="width:42mm"><col style="width:22mm"></colgroup>';
     h += '<tr><th rowspan="2" class="mname">구분</th><th colspan="5" style="font-size:8.4pt">요일별 귀가 방법 및 희망 시각<br>※ 귀가방법별 해당 요일 체크(✓) 및 귀가 희망 시각 기재</th><th rowspan="2">동행자<br>성명 (연락처)</th><th rowspan="2">비고<br>(사유)</th></tr>';
     h += '<tr>' + DAYS.map(function (day) { return '<th class="dayh">' + day + '</th>'; }).join('') + '</tr>';
     var names = { '1': '①보호자<br>동행', '2': '②대리인<br>동행', '3': '③학원차<br>이용', '4': '④자율귀가<br><span style="font-size:7.2pt">(학생 스스로)</span>' };
@@ -1737,7 +1737,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     var h = '<div class="print-page">';
     h += '<h1 class="pg-title">위 임 장</h1>';
     h += '<p class="em-sentence" style="text-align:center;margin:4mm 0 4mm;font-size:10.5pt">《 맞춤형 교실 》 참여학생의 보호자는 개인 사정으로 인하여 학부모 동행 귀가를<br>하지 못하므로 대리인에게 학생을 동행 귀가시킬 것을 위임합니다.</p>';
-    h += '<table class="dg-print"><tr><th>학 생 명</th><td class="val">' + esc(d.name) + '</td><th>학년 / 반</th><td class="val">' + esc(d.grade) + '학년 ' + esc(d.ban) + '반</td></tr>' +
+    h += '<table class="dg-print"><tr><th>학 생 명</th><td class="val">' + esc(d.name) + '</td><th>학년 / 반</th><td class="val" colspan="3">' + esc(d.grade) + '학년 ' + esc(d.ban) + '반</td></tr>' +
       '<tr><th>학부모명</th><td class="val">' + esc(d.guardian) + '</td><th>학생과의 관계</th><td class="val">' + esc(d.delegate.relation || '') + '</td><th>연락처</th><td class="val">' + esc(d.phone) + '</td></tr></table>';
     h += '<div class="em-sentence" style="margin-top:6mm">대리인 동행 귀가 시 신변안전에 대하여 귀교에 책임을 묻지 않을 것을 서명합니다.</div>';
     if (!d.delegate.rows.length) {
