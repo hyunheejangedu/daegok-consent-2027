@@ -9,232 +9,247 @@
 <title>2027학년도 대곡초 맞춤형교실 전자동의서·서약서</title>
 <style>
 :root{
-  --bg:#eef3fb;
-  --card:#ffffff;
-  --ink:#18233a;
-  --muted:#5d6b84;
-  --line:#d9e2f0;
-  --line-strong:#b9c7dd;
-  --brand:#1d4ed8;
-  --brand-2:#3468f0;
-  --brand-soft:#e8efff;
-  --brand-ink:#16358f;
-  --ok:#117a3d;
-  --ok-soft:#e6f6ec;
-  --warn:#9a5b06;
-  --warn-soft:#fff4dc;
-  --err:#b32020;
-  --err-soft:#fdecec;
-  --radius:16px;
-  --shadow:0 8px 28px rgba(23,49,99,.08);
+  --paper:#ffffff;
+  --ink:#111111;
+  --ink-2:#333333;
+  --muted:#555555;
+  --line:#999999;
+  --line-strong:#222222;
+  --blue:#0b57d0;
+  --red:#c62828;
+  --red-soft:#fdf0f0;
+  --gray-bg:#f4f4f4;
+  --radius:2px;
+  --serif:"Batang","바탕","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",Georgia,serif;
   --body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;word-break:keep-all}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;word-break:keep-all}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none !important}
-.wrap{max-width:940px;margin:0 auto;padding:0 14px 90px}
+.wrap{max-width:900px;margin:0 auto;padding:0 12px 90px}
 .view{display:none}
 .view.on{display:block}
 
-/* ---------- 상단 헤더 ---------- */
-.top{background:linear-gradient(150deg,#1b3fa8 0%,#2a5de0 55%,#3f78f5 100%);color:#fff;padding:22px 0 26px;border-radius:0 0 26px 26px;box-shadow:0 10px 30px rgba(28,63,160,.25)}
-.top .inner{max-width:940px;margin:0 auto;padding:0 18px;position:relative}
-.top .school{font-size:13px;letter-spacing:.02em;opacity:.86;font-weight:600}
-.top h1{margin:6px 0 4px;font-size:clamp(21px,4.6vw,29px);line-height:1.28;letter-spacing:-.02em}
-.top .sem{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 11px;border-radius:999px}
-.top .admin-link{position:absolute;right:18px;top:0;font-size:12.5px;color:#fff;opacity:.8;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:999px}
-.top .admin-link:hover{opacity:1}
-.top.admin{background:linear-gradient(150deg,#243244 0%,#33465f 55%,#41597a 100%);box-shadow:0 10px 30px rgba(20,30,45,.25)}
+/* ---------- 공문서 머리글 ---------- */
+.top{background:#fff;border-bottom:2px solid var(--line-strong);padding:16px 0 14px}
+.top .inner{max-width:900px;margin:0 auto;padding:0 16px;position:relative;text-align:center}
+.top .school{font-size:12.5px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.top h1{margin:5px 0 7px;font-family:var(--serif);font-size:clamp(20px,4.4vw,27px);line-height:1.3;letter-spacing:-.01em;font-weight:700}
+.top .sem{display:inline-block;font-size:12.5px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);padding:1px 9px;border-radius:0}
+.top .admin-link{position:absolute;right:16px;top:0;font-size:12px;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);padding:2px 8px;border-radius:0}
+.top .admin-link:hover{border-color:var(--line-strong);color:var(--ink)}
 
-.notice{margin:14px 0 0;padding:10px 13px;border-radius:11px;background:var(--warn-soft);border:1px solid #f0dcae;color:#6d4b00;font-size:13.5px;line-height:1.5}
+.notice{margin:12px 0 0;padding:8px 11px;border:1px solid var(--line);border-left:3px solid var(--red);background:#fff;color:var(--ink);font-size:13.5px;line-height:1.5}
 .notice b{font-weight:700}
 
-/* ---------- 카드 ---------- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-top:16px}
-.card + .card{margin-top:14px}
-h2.sec{margin:0 0 4px;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px;line-height:1.35}
-h2.sec .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:var(--brand-soft);color:var(--brand);font-size:15px;font-weight:800;flex:none}
-.doc-sub{margin:2px 0 12px;font-size:13px;color:var(--muted)}
-.lead{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+/* ---------- 서식지(섹션) ---------- */
+.card{background:#fff;border:1px solid var(--line-strong);border-radius:0;padding:18px 18px 20px;margin-top:14px}
+h2.sec{margin:0 0 10px;padding-bottom:7px;border-bottom:2px solid var(--line-strong);font-family:var(--serif);font-size:20px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:7px;line-height:1.35;font-weight:700}
+h2.sec .n{color:var(--blue);font-size:19px;font-weight:800;flex:none}
+.doc-sub{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.lead{color:var(--ink-2);font-size:14.5px;margin:8px 0 0}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 
-/* ---------- 폼 ---------- */
-.fld{display:block;margin-top:12px}
-.fld > span{display:block;font-size:13px;font-weight:700;color:#34435d;margin-bottom:5px}
-.fld > span em{font-style:normal;color:var(--brand);font-size:11.5px;margin-left:4px;font-weight:600}
-input[type=text],input[type=tel],input[type=number],input[type=date],input[type=time],select,textarea{
-  width:100%;padding:11px 12px;border:1.5px solid var(--line-strong);border-radius:11px;background:#fff;font-size:16px;outline:none;min-height:46px}
-textarea{min-height:76px;resize:vertical;line-height:1.5}
-input:focus,select,textarea:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(52,104,240,.14)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
-@media (max-width:560px){.grid3{grid-template-columns:1fr 1fr}}
+/* ---------- 입력 항목 ---------- */
+.fld{display:block;margin-top:12px;min-width:0}
+.fld > span{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.fld > span em{font-style:normal;color:var(--blue);font-size:13px;margin-left:3px;font-weight:700}
+.fld > span em.opt{color:var(--muted);font-weight:500;font-size:12.5px}
+input[type=text],input[type=tel],input[type=number],input[type=time],select,textarea{
+  width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:16px;line-height:1.35;outline:none;min-height:46px;color:var(--ink)}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#8a8a8a;opacity:1}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:2px solid var(--blue);outline-offset:-1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:0 12px}
+.med-grid{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:0 12px}
 
-.seg{display:inline-flex;border:1.5px solid var(--line-strong);border-radius:12px;overflow:hidden;background:#fff}
-.seg button{border:0;background:transparent;padding:10px 18px;font-weight:700;color:#48566e;min-width:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:10px 18px;font-weight:700;color:var(--ink-2);min-width:0;min-height:46px}
 .seg button + button{border-left:1px solid var(--line)}
-.seg button.on{background:var(--brand);color:#fff}
+.seg button.on{background:var(--blue);color:#fff}
 .seg.wide{display:flex;width:100%}
 .seg.wide button{flex:1}
+.seg.caution button[data-v="아니요"]{color:var(--red)}
+.seg.caution button[data-v="아니요"].on{background:var(--red);border-color:var(--red);color:#fff}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line-strong);background:#fff;border-radius:12px;padding:11px 18px;font-weight:700;color:#2b3a52;min-height:46px}
-.btn:hover{background:#f4f7fd}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-.btn.primary:hover{background:#1944c0}
-.btn.ghost{border-color:transparent;background:var(--brand-soft);color:var(--brand-ink)}
-.btn.big{width:100%;padding:15px 18px;font-size:17px;border-radius:14px}
-.btn:disabled{opacity:.55;cursor:default}
-.btn.small{padding:7px 12px;min-height:38px;font-size:13.5px;border-radius:10px}
-.linkbtn{border:0;background:none;padding:0;color:var(--brand);font-weight:700;text-decoration:underline;font-size:13.5px}
-.iconbtn{border:1.5px solid var(--line-strong);background:#fff;width:40px;height:40px;border-radius:11px;font-weight:800;color:#49607e;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);background:#fff;border-radius:var(--radius);padding:10px 16px;font-weight:700;color:var(--ink);min-height:46px;text-decoration:none}
+.btn:hover{background:var(--gray-bg)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#0948ad}
+.btn.ghost{border-color:var(--line);background:#fff;color:var(--ink)}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.danger:hover{background:var(--red-soft)}
+.btn.big{width:100%;padding:14px 18px;font-size:17px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.small{padding:6px 11px;min-height:38px;font-size:13.5px}
+.linkbtn{border:0;background:none;padding:0;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:2px;font-size:13.5px}
+.linkbtn.danger{color:var(--red)}
+.iconbtn{border:1px solid var(--line);background:#fff;width:40px;height:40px;border-radius:var(--radius);font-weight:800;color:var(--ink);flex:none}
 
-.msg{font-size:13.5px;font-weight:600;margin-top:9px;min-height:0}
-.msg.err{color:var(--err)}
-.msg.ok{color:var(--ok)}
+.msg{font-size:13.5px;font-weight:600;margin-top:8px;min-height:0}
+.msg.err{color:var(--red)}
+.msg.ok{color:var(--blue)}
 
 /* ---------- 홈 ---------- */
-.hero{padding-top:24px}
-.kicker{margin:0;font-size:13px;color:var(--brand);font-weight:700;letter-spacing:-.01em}
-.hero h2{margin:5px 0 0;font-size:clamp(24px,5.4vw,32px);line-height:1.25;letter-spacing:-.03em}
-.hero h2 span{color:var(--brand)}
-.doc-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
-.doc-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fafcff;font-size:14.5px;font-weight:600}
-.doc-list li b{flex:none;width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.hero{padding-top:20px}
+.kicker{margin:0;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.hero h2{margin:4px 0 0;font-family:var(--serif);font-size:clamp(23px,5.2vw,30px);line-height:1.3;letter-spacing:-.01em;font-weight:700}
+.hero h2 span{display:inline-block}
+.doc-list{list-style:none;margin:14px 0 0;padding:0;border:1px solid var(--line-strong);border-radius:0}
+.doc-list li{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-top:1px solid var(--line);background:#fff;font-size:14.5px;font-weight:600}
+.doc-list li:first-child{border-top:0}
+.doc-list li b{flex:none;width:22px;color:var(--blue);font-weight:800;text-align:center}
 .doc-list li small{font-weight:500;color:var(--muted);font-size:12.5px}
-.home-cta{margin-top:16px}
+.home-cta{margin-top:14px}
 
-/* ---------- 스텝 ---------- */
-.stepper{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.stepper::-webkit-scrollbar{display:none}
-.stepchip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:#5a6b86;white-space:nowrap}
-.stepchip b{font-weight:800;margin-right:3px}
-.stepchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-.stepchip.done{border-color:#b9d6c5;color:var(--ok);background:var(--ok-soft)}
-.stepchip[disabled]{opacity:.5}
-.progressline{font-size:12.5px;color:var(--muted);font-weight:600;margin:2px 4px 0}
-.stepnav{display:flex;gap:10px;margin-top:18px}
+/* ---------- 단계 진행줄 ---------- */
+.stepper{margin-top:8px}
+.stepline{display:flex;flex-wrap:wrap;align-items:center;gap:1px 0;list-style:none;margin:0;padding:0 0 6px;border-bottom:1px solid var(--line);font-size:12.5px}
+.step-item{display:flex;align-items:center}
+.step-item:not(:last-child)::after{content:"›";color:var(--line);margin:0 5px 0 3px;font-size:12px}
+.step-item button{border:0;background:none;padding:3px 0 2px;color:#777;font-weight:600;font-size:12.5px;line-height:1.4;white-space:nowrap}
+.step-item button .sn{font-weight:700}
+.step-item button.done{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.step-item button.on{color:var(--ink);font-weight:800;border-bottom:2px solid var(--blue)}
+.step-item button.on .sn{color:var(--blue)}
+.step-item button[disabled]{color:#aaa;cursor:default}
+.progressline{font-size:12.5px;color:var(--muted);font-weight:600}
+.stepnav{display:flex;gap:8px;margin-top:18px}
 .stepnav .btn{flex:1}
-.stepstatus{font-size:13.5px;font-weight:700;margin-top:10px;min-height:1em}
-.stepstatus.err{color:var(--err)}
+.stepstatus{font-size:13.5px;font-weight:700;margin-top:10px;min-height:1em;color:var(--red)}
+.stepstatus.err{color:var(--red)}
 
-/* ---------- 타임테이블 ---------- */
+/* ---------- 시간표 ---------- */
 .tt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
 table.tt{width:100%;border-collapse:collapse;font-size:12px;min-width:520px;text-align:center;table-layout:fixed}
-table.tt th,table.tt td{border:1px solid #aebbd0;padding:4px 2px;vertical-align:middle;line-height:1.25}
-table.tt .tt-title{background:#eef3fb;font-weight:800;font-size:13.5px;padding:5px}
-table.tt thead th{background:#f6f9ff;font-weight:700}
-table.tt .tt-time{width:76px;font-weight:600;font-size:11.5px;background:#fafcff}
-table.tt .tt-meta{width:56px;font-weight:700;background:#fafcff}
+table.tt th,table.tt td{border:1px solid #555;padding:4px 2px;vertical-align:middle;line-height:1.25}
+table.tt .tt-title{background:var(--gray-bg);font-weight:800;font-size:13.5px;padding:5px;color:var(--ink)}
+table.tt thead th{background:#fafafa;font-weight:700}
+table.tt .tt-time{width:76px;font-weight:600;font-size:11.5px;background:#fafafa}
+table.tt .tt-meta{width:56px;font-weight:700;background:#fafafa}
 table.tt td.tt-prog{white-space:pre-line;font-weight:600}
-.notes{margin:10px 0 0;padding:0 0 0 2px;list-style:none;font-size:12.5px;color:#4a5870;line-height:1.55}
+.notes{margin:10px 0 0;padding:0 0 0 2px;list-style:none;font-size:12.5px;color:var(--ink-2);line-height:1.55}
 .notes li{margin-top:3px}
-.sub-h{margin:20px 0 2px;font-size:15.5px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sub-h{margin:20px 0 2px;padding-bottom:5px;border-bottom:1px solid var(--line-strong);font-size:15.5px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .sub-h small{font-size:12.5px;font-weight:500;color:var(--muted)}
 
 /* 참여 체크 그리드 */
-.join-grid{display:grid;gap:10px;margin-top:12px}
-.join-row{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:#fbfdff}
-.join-label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.join-label b{font-size:15px;color:var(--brand-ink)}
+.join-grid{display:grid;gap:8px;margin-top:12px}
+.join-row{border:1px solid var(--line);padding:10px 11px;background:#fff}
+.join-label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.join-label b{font-size:15px;color:var(--ink)}
 .join-label span{font-size:12.5px;color:var(--muted)}
-.join-days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.day-chip{border:1.5px solid var(--line-strong);background:#fff;border-radius:10px;padding:9px 0;font-weight:700;font-size:15px;color:#4c5c76;text-align:center;line-height:1.1}
-.day-chip small{display:block;font-size:9.5px;font-weight:500;color:#8a97ab;margin-top:2px}
-.day-chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.join-days{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.day-chip{border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:6px 0;min-height:48px;font-weight:700;font-size:15px;color:var(--ink-2);text-align:center;line-height:1.15}
+.day-chip small{display:block;font-size:9.5px;font-weight:500;color:#888;margin-top:2px}
+.day-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .day-chip.on small{color:rgba(255,255,255,.85)}
-.join-sum{margin-top:12px;padding:10px 12px;background:var(--brand-soft);border-radius:11px;font-size:13.5px;color:var(--brand-ink);font-weight:600}
+.join-sum{margin-top:12px;padding:9px 11px;border:1px solid var(--line-strong);background:#fff;font-size:13.5px;color:var(--ink);font-weight:600}
 .join-sum b{font-weight:800}
 
 /* ---------- 안전지도 ---------- */
-.safety-item{border:1px solid var(--line);border-radius:13px;margin-top:10px;overflow:hidden;background:#fff}
-.safety-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f4f8ff;padding:9px 12px;border-bottom:1px solid var(--line)}
-.safety-cat{font-weight:800;font-size:15.5px;color:var(--brand-ink);letter-spacing:.08em}
-.safety-body{padding:10px 13px;font-size:13.8px;line-height:1.62;color:#2a3850}
+.safety-item{border:1px solid var(--line);margin-top:10px;overflow:hidden;background:#fff}
+.safety-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--gray-bg);padding:7px 11px;border-bottom:1px solid var(--line)}
+.safety-cat{font-weight:800;font-size:15px;color:var(--ink);letter-spacing:.06em}
+.safety-body{padding:9px 12px;font-size:13.8px;line-height:1.62;color:var(--ink-2)}
 .safety-body ol{margin:0;padding-left:18px}
 .safety-body li + li{margin-top:4px}
-.chk{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;color:var(--brand-ink);cursor:pointer;user-select:none}
+.chk{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer;user-select:none;min-height:32px}
 .chk input{position:absolute;opacity:0;width:0;height:0}
-.chk .box{width:23px;height:23px;border:2px solid #9fb0c9;border-radius:7px;background:#fff;display:inline-block;position:relative;flex:none}
-.chk input:checked + .box{background:var(--brand);border-color:var(--brand)}
+.chk .box{width:23px;height:23px;border:1.5px solid #555;border-radius:2px;background:#fff;display:inline-block;position:relative;flex:none}
+.chk input:checked + .box{background:var(--blue);border-color:var(--blue)}
 .chk input:checked + .box::after{content:"";position:absolute;left:6.5px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.6px 2.6px 0;transform:rotate(42deg)}
-.chk input:focus-visible + .box{box-shadow:0 0 0 3px rgba(52,104,240,.25)}
+.chk input:focus-visible + .box{outline:2px solid var(--blue);outline-offset:2px}
 .allchk-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 
 /* ---------- 귀가 카드 ---------- */
-.day-card{border:1px solid var(--line);border-radius:14px;padding:13px 13px 14px;margin-top:11px;background:#fff}
-.day-card.todo{border-color:#c6d3e8}
-.day-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-.day-head b{font-size:17px;letter-spacing:-.02em}
-.badge{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink)}
-.badge.gray{background:#eef1f6;color:#5c6b82}
-.badge.ok{background:var(--ok-soft);color:var(--ok)}
-.m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-@media (max-width:620px){.m-grid{grid-template-columns:1fr 1fr}}
-.m-btn{border:1.5px solid var(--line-strong);background:#fff;border-radius:10px;padding:9px 4px;font-size:13px;font-weight:700;color:#46556d;line-height:1.25}
-.m-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
-.day-fields{margin-top:10px}
-.hint{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.5}
-.empty-note{padding:13px 14px;border-radius:12px;background:#f3f6fb;border:1px dashed var(--line-strong);color:#4a5870;font-size:14px}
-.priv-box{margin-top:18px;border:1px solid var(--line-strong);border-radius:13px;overflow:hidden}
-.priv-head{background:#eef3fb;padding:9px 12px;font-weight:800;text-align:center;font-size:14px;letter-spacing:-.01em}
-.priv-body{padding:11px 13px;font-size:13.2px;color:#2a3850;line-height:1.6}
+.day-card{border:1px solid var(--line);padding:12px;margin-top:10px;background:#fff}
+.day-card.todo{border-color:var(--line-strong)}
+.day-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.day-head b{font-size:16.5px}
+.badge{font-size:11.5px;font-weight:700;padding:1px 6px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink-2)}
+.badge.gray{color:var(--muted);border-color:var(--line)}
+.badge.ok{color:var(--blue);border-color:var(--blue)}
+.m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.m-btn{border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:8px 4px;min-height:46px;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.25}
+.m-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.day-fields{margin-top:2px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.empty-note{padding:12px 13px;border:1px dashed var(--line);background:#fff;color:var(--ink-2);font-size:14px}
+.priv-box{margin-top:18px;border:1px solid var(--line-strong);overflow:hidden}
+.priv-head{background:var(--gray-bg);padding:8px 11px;font-weight:700;text-align:center;font-size:14px;border-bottom:1px solid var(--line)}
+.priv-body{padding:10px 12px;font-size:13.2px;color:var(--ink-2);line-height:1.6}
 .priv-body ol{margin:6px 0 0;padding-left:19px}
 .priv-body li + li{margin-top:2px}
 .priv-yn{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .priv-yn .lbl{font-weight:800;font-size:14px}
 
 /* ---------- 위임장 ---------- */
-.dg-top{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13.5px;line-height:1.7;margin-top:10px}
+.dg-top{background:#fff;border:1px solid var(--line);padding:10px 11px;font-size:13.5px;line-height:1.7;margin-top:10px}
 .dg-top b{font-weight:700}
-.dg-row{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:10px;position:relative;background:#fff}
-.dg-row .rm{position:absolute;right:8px;top:8px}
-.doc-text{margin-top:10px;font-size:13.8px;line-height:1.6;color:#2b3a53}
+.dg-row{border:1px solid var(--line);padding:10px 11px;margin-top:10px;position:relative;background:#fff}
+.dg-row .rm{position:absolute;right:9px;top:9px}
+.dg-row .grid2{margin-top:0}
+.doc-text{margin-top:10px;font-size:13.8px;line-height:1.6;color:var(--ink-2)}
 
 /* ---------- 응급처치 ---------- */
-.em-block{margin-top:14px}
-.em-block h4{margin:0 0 4px;font-size:14.5px}
-.em-block > p{margin:0 0 6px;font-size:13.5px;color:#3d4c65}
-.contact-box{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfdff;margin-top:8px}
-.contact-box .cb-title{font-size:12.5px;font-weight:800;color:var(--brand-ink);margin-bottom:4px}
-.em-summary{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#f8faff;font-size:13.5px;line-height:1.6}
+.em-block{margin-top:18px}
+.em-block h4{margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line-strong);font-size:15px;font-weight:700;line-height:1.45}
+.em-block > p{margin:0 0 6px;font-size:13.5px;color:var(--ink-2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.contact-box{border:1px solid var(--line);background:#fff;margin-top:8px;min-width:0}
+.contact-box .cb-title{font-size:13px;font-weight:700;color:var(--ink);background:var(--gray-bg);border-bottom:1px solid var(--line);padding:6px 10px}
+.contact-box .cb-title em{font-style:normal;font-weight:700;color:var(--blue)}
+.contact-box .cb-title em.opt{font-weight:500;color:var(--muted);font-size:12.5px}
+.contact-fields{display:grid;grid-template-columns:.9fr 1fr 1.4fr;gap:0 10px;padding:2px 10px 11px}
+.contact-fields .fld{margin-top:9px}
+.em-summary{border:1px solid var(--line);padding:10px 11px;background:#fff;font-size:13.5px;line-height:1.6}
 .em-summary b{font-weight:700}
-.em-summary .kv{margin-top:5px}
+.em-summary .kv{margin-top:4px}
+
+/* 생년월일 3칸 입력 */
+.birth-box{display:flex;gap:6px;align-items:stretch}
+.birth-box input{min-width:0;text-align:center;padding-left:5px;padding-right:5px}
+.birth-box .by{flex:1.5}
+.birth-box .bm{flex:1}
+.birth-box .bd{flex:1}
 
 /* ---------- 서명 ---------- */
-.sig-wrap{border:1.5px dashed #9fb0c9;border-radius:14px;background:#fff;padding:6px;margin-top:9px}
-canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-action:none;border-radius:9px;cursor:crosshair;background:repeating-linear-gradient(0deg,transparent,transparent 31px,#eef2f8 32px)}
+.sig-wrap{border:1px solid var(--line);background:#fff;padding:5px;margin-top:9px}
+canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-action:none;cursor:crosshair;background:repeating-linear-gradient(0deg,transparent,transparent 31px,#e5e5e5 32px)}
 .sig-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
-.review{border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.review .rv-row{display:grid;grid-template-columns:118px 1fr;gap:8px;padding:9px 12px;border-top:1px solid var(--line);font-size:13.6px;line-height:1.5}
+.review{border:1px solid var(--line);overflow:hidden}
+.review .rv-row{display:grid;grid-template-columns:118px 1fr;gap:8px;padding:8px 11px;border-top:1px solid #ddd;font-size:13.6px;line-height:1.5}
 .review .rv-row:first-child{border-top:0}
-.review .rv-k{font-weight:700;color:#465772;font-size:12.8px}
+.review .rv-k{font-weight:700;color:var(--muted);font-size:12.8px}
 .review .rv-v{min-width:0;overflow-wrap:anywhere}
 .review .rv-row .linkbtn{float:right;font-weight:600}
-@media (max-width:420px){.review .rv-row{grid-template-columns:92px 1fr}}
+@media (max-width:420px){.review .rv-row{grid-template-columns:84px 1fr}}
 
 /* ---------- 완료 화면 ---------- */
-.done-hero{text-align:center;padding:26px 16px 20px}
-.done-ico{width:64px;height:64px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:inline-flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin-bottom:8px}
-.done-hero h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.done-hero{text-align:center;padding:20px 12px 14px}
+.done-ico{width:54px;height:54px;border:1px solid var(--blue);color:var(--blue);display:inline-flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;margin-bottom:8px}
+.done-hero h2{margin:0;font-family:var(--serif);font-size:22px}
 .done-hero p{margin:8px 0 0;color:var(--muted);font-size:14px}
-.done-card{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:14px;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fbfdff;margin-top:12px}
+.done-card{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:14px;border:1px solid var(--line);padding:12px;background:#fff;margin-top:12px}
 .done-card dt{color:var(--muted);font-size:12.5px;font-weight:700}
 .done-card dd{margin:0;font-weight:600;overflow-wrap:anywhere}
-.done-actions{display:grid;gap:9px;margin-top:14px}
+.done-actions{display:grid;gap:8px;margin-top:14px}
 .done-actions .btn{width:100%}
 
 /* ---------- 인쇄용 서류 ---------- */
-#printView{background:#dfe6f1;min-height:100vh;padding-bottom:40px}
-.print-toolbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;background:#1b2b45;color:#fff;padding:9px 12px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+#printView{background:#e6e6e6;min-height:100vh;padding-bottom:40px}
+.print-toolbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;background:#111;color:#fff;padding:8px 12px}
 .print-toolbar .pt-title{flex:1;min-width:0;font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.print-toolbar .btn{min-height:38px;padding:7px 13px;font-size:13.5px}
-.print-toolbar .btn.primary{background:#3b7bf6;border-color:#3b7bf6}
-.print-toolbar .btn.light{background:#fff;border-color:#fff;color:#1b2b45}
-.print-hint{margin:10px 14px 0;font-size:12.5px;color:#465872;text-align:center}
+.print-toolbar .btn{min-height:38px;padding:6px 13px;font-size:13.5px}
+.print-toolbar .btn.primary{background:var(--blue);border-color:var(--blue)}
+.print-toolbar .btn.light{background:#fff;border-color:#fff;color:#111}
+.print-hint{margin:10px 14px 0;font-size:12.5px;color:var(--ink-2);text-align:center}
 .print-pages{padding:12px 0 30px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 
 .print-page{box-sizing:border-box;width:210mm;min-height:297mm;padding:12mm 11mm 10mm;margin:0 auto 18px;background:#fff;color:#000;box-shadow:0 3px 18px rgba(15,30,60,.22);
@@ -315,11 +330,19 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 .em-sentence{font-size:8.8pt;line-height:1.55;margin:1.6mm 0 0}
 .bul{margin-right:1mm}
 
-@media (max-width:720px){
+/* ---------- 좁은 화면: 모든 입력 그룹을 세로 1열로 ---------- */
+@media (max-width:760px){
   .wrap{padding:0 10px 100px}
-  .card{padding:16px 13px;border-radius:14px}
-  .top{padding:18px 0 20px}
-  .top .admin-link{position:static;display:inline-block;margin-top:10px}
+  .card{padding:15px 13px 18px}
+  .top{padding:13px 0 11px}
+  .top .admin-link{position:static;display:inline-block;margin-top:8px}
+  .top h1{font-size:clamp(19px,5vw,24px)}
+  h2.sec{font-size:18px}
+  .grid2,.grid3,.med-grid,.contact-grid,.m-grid{grid-template-columns:1fr}
+  .grid2,.grid3,.med-grid,.contact-grid{gap:0}
+  .contact-fields{grid-template-columns:1fr;gap:0}
+  .contact-fields{padding-bottom:9px}
+  .done-card{grid-template-columns:86px 1fr}
 }
 
 @media (max-width:640px){
@@ -379,13 +402,13 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     </section>
 
     <section class="card">
-      <h2 class="sec"><span class="n">✓</span>이미 제출한 내역 확인</h2>
+      <h2 class="sec">이미 제출한 내역 확인</h2>
       <p class="lead">제출 후 내용을 수정하거나 서류를 인쇄·PDF로 저장하려면 학생 이름과 보호자 연락처 <b>뒤 4자리</b>를 입력해 주세요.</p>
       <div class="grid2">
         <label class="fld"><span>학생 이름</span><input type="text" id="lkName" placeholder="예: 김아론" autocomplete="off"></label>
         <label class="fld"><span>연락처 뒤 4자리</span><input type="text" id="lkPhone4" inputmode="numeric" maxlength="4" placeholder="예: 5678" autocomplete="off"></label>
       </div>
-      <button type="button" class="btn ghost" id="lkBtn" style="margin-top:12px">내역 확인</button>
+      <button type="button" class="btn primary" id="lkBtn" style="margin-top:12px">내역 확인</button>
       <div id="lkMsg" class="msg"></div>
       <div id="lkResult" hidden></div>
     </section>
@@ -399,14 +422,14 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
       <button type="button" class="linkbtn" id="toHomeLink">← 처음 화면으로</button>
       <div class="progressline" id="progressLine">1 / 7 단계</div>
     </div>
-    <div class="notice" id="wizNotice" style="margin-top:8px">※ 2027학년도 시간표 확정 시 시트에서 수정하면 웹에 바로 반영됩니다</div>
     <div class="stepper" id="stepper"></div>
+    <div class="notice" id="wizNotice">※ 2027학년도 시간표 확정 시 시트에서 수정하면 웹에 바로 반영됩니다</div>
 
     <div id="editBanner" class="notice" hidden></div>
 
     <!-- STEP 1 -->
     <section class="card step" data-step="1">
-      <h2 class="sec"><span class="n">1</span>공통 정보</h2>
+      <h2 class="sec"><span class="n">1.</span>공통 정보</h2>
       <p class="doc-sub">한 번만 입력하면 모든 서류에 자동으로 반영됩니다.</p>
       <div class="fld">
         <span>학년 <em>*</em></span>
@@ -428,7 +451,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 
     <!-- STEP 2 -->
     <section class="card step" data-step="2" hidden>
-      <h2 class="sec"><span class="n">2</span>참여 희망 확인서</h2>
+      <h2 class="sec"><span class="n">2.</span>참여 희망 확인서</h2>
       <p class="doc-sub">대곡초 1, 2 학년 &nbsp;맞춤형 교실 참여 희망 확인서</p>
       <div class="fld">
         <span>학기</span>
@@ -449,7 +472,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 
     <!-- STEP 3 -->
     <section class="card step" data-step="3" hidden>
-      <h2 class="sec"><span class="n">3</span>맞춤형 교실 이용자 안전지도 준수사항</h2>
+      <h2 class="sec"><span class="n">3.</span>맞춤형 교실 이용자 안전지도 준수사항</h2>
       <p class="doc-sub">※ 맞춤형 교실의 모든 참여 학생이 안전한 돌봄을 받을 수 있도록 이용자는 반드시 수칙을 준수해야 합니다. 꼼꼼히 읽어 주시고 확인란에 체크(✓) 후 서명해 주세요.</p>
       <div id="safetyList"></div>
       <div class="allchk-row">
@@ -466,7 +489,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 
     <!-- STEP 4 -->
     <section class="card step" data-step="4" hidden>
-      <h2 class="sec"><span class="n">4</span>초1, 2 맞춤형 교실 귀가 및 이용 서약서</h2>
+      <h2 class="sec"><span class="n">4.</span>초1, 2 맞춤형 교실 귀가 및 이용 서약서</h2>
       <p class="doc-sub">※ 맞춤형교실 퇴실 후 학생에게 해당되는 귀가방법에 기입해 주십시오. ※ 귀가방법별 해당 요일 체크(✓) 및 귀가 희망 시각 기재</p>
       <p class="hint">아래에는 <b>참여하기로 체크한 요일</b>이 표시됩니다. 요일별로 귀가 방법과 희망 시각을 선택해 주세요.</p>
       <div id="returnCards"></div>
@@ -488,7 +511,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
           </ol>
           <div class="priv-yn">
             <span class="lbl">개인정보 수집·이용 동의</span>
-            <div class="seg" id="privacySeg" role="group" aria-label="개인정보 수집 이용 동의">
+            <div class="seg caution" id="privacySeg" role="group" aria-label="개인정보 수집 이용 동의">
               <button type="button" data-v="예">예</button>
               <button type="button" data-v="아니요">아니요</button>
             </div>
@@ -505,7 +528,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 
     <!-- STEP 5 -->
     <section class="card step" data-step="5" hidden>
-      <h2 class="sec"><span class="n">5</span>위임장</h2>
+      <h2 class="sec"><span class="n">5.</span>위임장</h2>
       <p class="doc-sub">대리인 동행 · 학원차 이용으로 귀가하는 요일이 있을 때 작성합니다.</p>
       <div id="delegateNotNeeded" hidden>
         <div class="empty-note">대리인 동행이나 학원차 이용을 선택한 요일이 없어 <b>위임장 작성이 필요하지 않습니다.</b></div>
@@ -529,9 +552,16 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 
     <!-- STEP 6 -->
     <section class="card step" data-step="6" hidden>
-      <h2 class="sec"><span class="n">6</span>응급처치 동의서 및 비상연락처</h2>
+      <h2 class="sec"><span class="n">6.</span>응급처치 동의서 및 비상연락처</h2>
       <div class="grid2">
-        <label class="fld"><span>학생 생년월일 <em>*</em></span><input type="date" id="fBirth"></label>
+        <div class="fld">
+          <span>학생 생년월일 <em>*</em></span>
+          <div class="birth-box" role="group" aria-label="학생 생년월일">
+            <input class="by" type="text" id="fBirthY" inputmode="numeric" maxlength="4" placeholder="년(4자리)" autocomplete="off" aria-label="출생 연도 4자리">
+            <input class="bm" type="text" id="fBirthM" inputmode="numeric" maxlength="2" placeholder="월" autocomplete="off" aria-label="출생 월">
+            <input class="bd" type="text" id="fBirthD" inputmode="numeric" maxlength="2" placeholder="일" autocomplete="off" aria-label="출생 일">
+          </div>
+        </div>
         <div class="fld">
           <span>성별 <em>*</em></span>
           <div class="seg wide" id="genderSeg" role="group" aria-label="성별">
@@ -544,21 +574,21 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
       <div class="em-block">
         <h4>1. 응급처치의 절차</h4>
         <p>▶ 사고 발생 시 날짜와 시간을 가장 먼저 학부모에게 연락합니다.</p>
-        <div class="grid2">
+        <div class="contact-grid">
           <div class="contact-box">
             <div class="cb-title">학부모 연락처 1</div>
-            <div class="grid3">
-              <label class="fld"><span>관계</span><input type="text" id="emP1Rel" placeholder="예: 모"></label>
-              <label class="fld"><span>이름</span><input type="text" id="emP1Name"></label>
-              <label class="fld"><span>전화번호</span><input type="tel" id="emP1Phone" inputmode="tel"></label>
+            <div class="contact-fields">
+              <label class="fld"><span>관계</span><input type="text" id="emP1Rel" placeholder="예: 모" autocomplete="off"></label>
+              <label class="fld"><span>이름</span><input type="text" id="emP1Name" autocomplete="off"></label>
+              <label class="fld"><span>전화번호</span><input type="tel" id="emP1Phone" inputmode="tel" autocomplete="off"></label>
             </div>
           </div>
           <div class="contact-box">
-            <div class="cb-title">학부모 연락처 2 <em style="font-style:normal;font-weight:500;color:var(--muted)">(선택)</em></div>
-            <div class="grid3">
-              <label class="fld"><span>관계</span><input type="text" id="emP2Rel" placeholder="예: 부"></label>
-              <label class="fld"><span>이름</span><input type="text" id="emP2Name"></label>
-              <label class="fld"><span>전화번호</span><input type="tel" id="emP2Phone" inputmode="tel"></label>
+            <div class="cb-title">학부모 연락처 2 <em class="opt">(선택)</em></div>
+            <div class="contact-fields">
+              <label class="fld"><span>관계</span><input type="text" id="emP2Rel" placeholder="예: 부" autocomplete="off"></label>
+              <label class="fld"><span>이름</span><input type="text" id="emP2Name" autocomplete="off"></label>
+              <label class="fld"><span>전화번호</span><input type="tel" id="emP2Phone" inputmode="tel" autocomplete="off"></label>
             </div>
           </div>
         </div>
@@ -566,21 +596,21 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 
       <div class="em-block">
         <h4>2. 응급상황 시 학부모와 연락이 되지 않을 경우, 다음의 사람들에게 연락을 합니다.</h4>
-        <div class="grid2">
+        <div class="contact-grid">
           <div class="contact-box">
-            <div class="cb-title">비상연락처 1 <em style="font-style:normal;color:var(--brand)">*</em></div>
-            <div class="grid3">
-              <label class="fld"><span>학생과의 관계</span><input type="text" id="emC1Rel" placeholder="예: 조모"></label>
-              <label class="fld"><span>이름</span><input type="text" id="emC1Name"></label>
-              <label class="fld"><span>전화번호</span><input type="tel" id="emC1Phone" inputmode="tel"></label>
+            <div class="cb-title">비상연락처 1 <em>*</em></div>
+            <div class="contact-fields">
+              <label class="fld"><span>학생과의 관계</span><input type="text" id="emC1Rel" placeholder="예: 조모" autocomplete="off"></label>
+              <label class="fld"><span>이름</span><input type="text" id="emC1Name" autocomplete="off"></label>
+              <label class="fld"><span>전화번호</span><input type="tel" id="emC1Phone" inputmode="tel" autocomplete="off"></label>
             </div>
           </div>
           <div class="contact-box">
-            <div class="cb-title">비상연락처 2 <em style="font-style:normal;font-weight:500;color:var(--muted)">(선택)</em></div>
-            <div class="grid3">
-              <label class="fld"><span>학생과의 관계</span><input type="text" id="emC2Rel"></label>
-              <label class="fld"><span>이름</span><input type="text" id="emC2Name"></label>
-              <label class="fld"><span>전화번호</span><input type="tel" id="emC2Phone" inputmode="tel"></label>
+            <div class="cb-title">비상연락처 2 <em class="opt">(선택)</em></div>
+            <div class="contact-fields">
+              <label class="fld"><span>학생과의 관계</span><input type="text" id="emC2Rel" autocomplete="off"></label>
+              <label class="fld"><span>이름</span><input type="text" id="emC2Name" autocomplete="off"></label>
+              <label class="fld"><span>전화번호</span><input type="tel" id="emC2Phone" inputmode="tel" autocomplete="off"></label>
             </div>
           </div>
         </div>
@@ -589,13 +619,13 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
       <div class="em-block">
         <h4>3. 응급 수송 의료기관</h4>
         <p>필요한 경우 119구조대로 연락할 것이며, 학교에서 지정한 의료기관이나 학부모께서 정하신 의료 기관으로 응급 수송할 것입니다. ▶ 비용은 관련규정에 의합니다.</p>
-        <label class="fld"><span>지정 의료기관 <em>선택</em></span><input type="text" id="fHospital" placeholder="예: ○○소아청소년과" autocomplete="off"></label>
+        <label class="fld"><span>지정 의료기관 <em class="opt">선택</em></span><input type="text" id="fHospital" placeholder="예: ○○소아청소년과" autocomplete="off"></label>
       </div>
 
       <div class="em-block">
         <h4>4. 의료보험</h4>
         <p>의료기관 수송 후에는 다음의 의료보험으로 신속한 치료를 받을 수 있도록 합니다.</p>
-        <div class="grid3">
+        <div class="med-grid">
           <label class="fld"><span>의료보험의 종류</span><input type="text" id="fInsType" placeholder="직장 / 지역 / 의료보험" autocomplete="off"></label>
           <label class="fld"><span>번호</span><input type="text" id="fInsNo" autocomplete="off"></label>
           <label class="fld"><span>기관</span><input type="text" id="fInsOrg" autocomplete="off"></label>
@@ -618,14 +648,14 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 
     <!-- STEP 7 -->
     <section class="card step" data-step="7" hidden>
-      <h2 class="sec"><span class="n">7</span>확인 · 서명 · 제출</h2>
+      <h2 class="sec"><span class="n">7.</span>확인 · 서명 · 제출</h2>
       <p class="doc-sub">입력한 내용을 확인하고, 보호자 서명을 한 뒤 제출해 주세요.</p>
       <div class="review" id="reviewBox"></div>
 
       <h3 class="sub-h">보호자 서명 <small>손가락(모바일) 또는 마우스로 아래 칸에 서명해 주세요.</small></h3>
       <div class="sig-wrap"><canvas id="sigCanvas" width="600" height="200" aria-label="보호자 서명란"></canvas></div>
       <div class="sig-actions">
-        <button type="button" class="btn ghost small" id="sigClear">서명 지우기</button>
+        <button type="button" class="btn danger small" id="sigClear">서명 지우기</button>
         <span class="hint" style="margin:0">서명 한 번으로 5종 서류 전체에 적용됩니다.</span>
       </div>
       <p class="hint" id="signDateLine">서약일자: <b id="signDate">-</b></p>
@@ -662,7 +692,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 <div id="viewAdmin" class="view no-print">
   <div class="wrap">
     <section class="card" id="adminLoginCard">
-      <h2 class="sec"><span class="n">🔒</span>관리자 확인</h2>
+      <h2 class="sec">관리자 확인</h2>
       <p class="doc-sub">제출 현황 조회와 원본 서식 인쇄를 위해 관리자 PIN을 입력해 주세요.</p>
       <label class="fld"><span>관리자 PIN</span>
         <input type="password" id="adminPinInput" inputmode="numeric" autocomplete="new-password" name="consent2027_admin_pin_entry" placeholder="PIN" style="-webkit-text-security:disc">
@@ -677,7 +707,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     <section class="card" id="adminListCard" hidden>
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap">
         <div>
-          <h2 class="sec" style="margin-bottom:2px"><span class="n">📋</span>제출 현황</h2>
+          <h2 class="sec" style="margin-bottom:2px">제출 현황</h2>
           <p class="doc-sub" style="margin:0">총 <b id="adminCount">0</b>명 · <span id="adminUpdated">-</span></p>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap">
@@ -701,7 +731,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
   <div class="print-toolbar no-print">
     <button type="button" class="btn light" id="printBack">← 닫기</button>
     <div class="pt-title" id="printTitle">제출 서류</div>
-    <button type="button" class="btn primary" id="printBtn">🖨 인쇄 · PDF 저장</button>
+    <button type="button" class="btn primary" id="printBtn">인쇄 · PDF 저장</button>
   </div>
   <p class="print-hint no-print">인쇄 대화상자에서 ‘PDF로 저장’을 선택하면 PDF 파일로 받을 수 있습니다. (A4 세로 · 서류 5장 · 모바일에서는 좌우로 밀어서 확인하세요)</p>
   <div class="print-pages" id="printPages"></div>
@@ -1124,7 +1154,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     var host = $('delegateRows');
     if (!host) return;
     host.innerHTML = (d.delegate.rows || []).map(function (r, i) {
-      var rm = r.auto ? '' : '<button type="button" class="linkbtn rm" data-delrow="' + i + '">삭제</button>';
+      var rm = r.auto ? '' : '<button type="button" class="linkbtn danger rm" data-delrow="' + i + '">삭제</button>';
       return '<div class="dg-row">' + rm +
         '<div class="grid2">' +
         '<label class="fld"><span>귀가요일 <em>*</em></span><input type="text" id="dgDays_' + i + '" value="' + esc(r.days || '') + '" placeholder="예: 화" maxlength="20"></label>' +
@@ -1138,11 +1168,34 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
   }
 
   /* ======================= 응급처치 ======================= */
+  function pad2(s) { s = String(s || ''); return s.length < 2 ? '0' + s : s; }
+  function setBirthInputs(iso) {
+    var m = String(iso || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    $('fBirthY').value = m ? m[1] : '';
+    $('fBirthM').value = m ? pad2(m[2]) : '';
+    $('fBirthD').value = m ? pad2(m[3]) : '';
+  }
+  function birthValue() {
+    var y = digits(val('fBirthY')), m = digits(val('fBirthM')), d = digits(val('fBirthD'));
+    if (y.length !== 4 || !m || !d) return '';
+    return y + '-' + pad2(m) + '-' + pad2(d);
+  }
+  function birthError() {
+    var y = digits(val('fBirthY')), m = digits(val('fBirthM')), d = digits(val('fBirthD'));
+    if (!y || !m || !d) return '학생 생년월일을 년·월·일 모두 입력해 주세요.';
+    if (y.length !== 4) return '생년월일의 연도를 4자리로 입력해 주세요.';
+    var yi = Number(y), mi = Number(m), di = Number(d);
+    if (mi < 1 || mi > 12) return '생년월일의 월을 1~12 사이로 입력해 주세요.';
+    if (di < 1 || di > 31) return '생년월일의 일을 바르게 입력해 주세요.';
+    var dt = new Date(yi, mi - 1, di);
+    if (dt.getFullYear() !== yi || dt.getMonth() !== mi - 1 || dt.getDate() !== di) return '생년월일에 없는 날짜입니다. 다시 확인해 주세요.';
+    return '';
+  }
   function fillEmergencyInputs() {
     var em = state.data.emergency;
     if (!em.parent1.name) em.parent1.name = state.data.guardian || '';
     if (!em.parent1.phone) em.parent1.phone = state.data.phone || '';
-    $('fBirth').value = em.birth || '';
+    setBirthInputs(em.birth || '');
     setSeg('genderSeg', em.gender || '');
     $('emP1Rel').value = em.parent1.rel || ''; $('emP1Name').value = em.parent1.name || ''; $('emP1Phone').value = em.parent1.phone || '';
     $('emP2Rel').value = em.parent2.rel || ''; $('emP2Name').value = em.parent2.name || ''; $('emP2Phone').value = em.parent2.phone || '';
@@ -1168,14 +1221,14 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
   }
 
   function renderStepper() {
-    var names = ['공통 정보', '참여 확인서', '안전지도', '귀가 서약서', '위임장', '응급처치서', '서명·제출'];
+    var names = ['공통정보', '참여확인', '안전지도', '귀가서약', '위임장', '응급처치', '서명·제출'];
     var host = $('stepper');
-    host.innerHTML = names.map(function (nm, i) {
+    host.innerHTML = '<ol class="stepline">' + names.map(function (nm, i) {
       var n = i + 1;
-      var cls = 'stepchip' + (n === state.step ? ' on' : '') + (n < state.step && n <= state.maxStep ? ' done' : '');
+      var cls = n === state.step ? ' on' : (n < state.step && n <= state.maxStep ? ' done' : '');
       var dis = n <= state.maxStep ? '' : ' disabled';
-      return '<button type="button" class="' + cls + '" data-step="' + n + '"' + dis + '><b>' + n + '</b>' + nm + '</button>';
-    }).join('');
+      return '<li class="step-item"><button type="button" class="' + cls.trim() + '" data-step="' + n + '"' + dis + '><span class="sn">' + n + '.</span> ' + nm + '</button></li>';
+    }).join('') + '</ol>';
     $('progressLine').textContent = state.step + ' / 7 단계 · ' + names[state.step - 1];
   }
 
@@ -1258,7 +1311,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     });
     // 6단계
     var em = d.emergency;
-    var birth = $('fBirth'); if (birth) em.birth = String(birth.value || '').trim();
+    if ($('fBirthY')) em.birth = birthValue();
     readContact('emP1', em.parent1); readContact('emP2', em.parent2);
     readContact('emC1', em.contact1); readContact('emC2', em.contact2);
     var h = $('fHospital'); if (h) em.hospital = String(h.value || '').trim();
@@ -1390,7 +1443,8 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     }
     if (n === 6) {
       var em = d.emergency;
-      if (!em.birth) return '학생 생년월일을 입력해 주세요.';
+      var birthErr = birthError();
+      if (birthErr) return birthErr;
       if (!em.gender) return '학생 성별을 선택해 주세요.';
       if (!em.contact1.name || digits(em.contact1.phone).length < 8) return '비상연락처 1의 이름과 전화번호를 입력해 주세요.';
       return '';
@@ -1434,7 +1488,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     rows.push(['귀가 방법', ret.length ? esc(ret.join(' / ')) : '-', 4]);
     rows.push(['개인정보 동의', esc(d.privacy) || '-', 4]);
     rows.push(['위임장', esc(dg), 5]);
-    rows.push(['응급처치', esc(em.birth || '-') + ' · ' + esc(em.gender || '-') + ' · 비상연락처 ' + esc(em.contact1.name || '-') + ' (' + esc(em.contact1.phone || '-') + ')', 6]);
+    rows.push(['응급처치', esc(em.birth ? korBirth(em.birth) : '-') + ' · ' + esc(em.gender || '-') + ' · 비상연락처 ' + esc(em.contact1.name || '-') + ' (' + esc(em.contact1.phone || '-') + ')', 6]);
     rows.push(['피해야 할 약 / 알레르기', (esc(d.avoidMed) || '해당 없음') + ' / ' + (esc(d.allergy) || '해당 없음'), 4]);
     return rows.map(function (r) {
       return '<div class="rv-row"><div class="rv-k">' + r[0] + '</div><div class="rv-v"><button type="button" class="linkbtn" data-goto="' + r[2] + '">수정</button>' + r[1] + '</div></div>';
@@ -2008,6 +2062,30 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     $('lkBtn').addEventListener('click', lookupMine);
     $('lkPhone4').addEventListener('keydown', function (e) { if (e.key === 'Enter') lookupMine(); });
 
+    // 생년월일: 숫자만 입력, 자리 수가 차면 다음 칸으로 이동, 8자리 붙여넣기 자동 분배
+    ['fBirthY', 'fBirthM', 'fBirthD'].forEach(function (id) {
+      var el = $(id); if (!el) return;
+      var max = Number(el.getAttribute('maxlength')) || 4;
+      el.addEventListener('input', function () {
+        var v = digits(el.value);
+        if (id === 'fBirthY' && v.length === 8) {
+          $('fBirthY').value = v.slice(0, 4); $('fBirthM').value = v.slice(4, 6); $('fBirthD').value = v.slice(6, 8);
+          $('fBirthD').focus(); return;
+        }
+        el.value = v.slice(0, max);
+        if (id === 'fBirthY' && v.length === 4) { $('fBirthM').focus(); }
+        else if (id === 'fBirthM' && v.length === 2) { $('fBirthD').focus(); }
+      });
+      el.addEventListener('paste', function (ev) {
+        var t = ((ev.clipboardData || window.clipboardData) && (ev.clipboardData || window.clipboardData).getData('text')) || '';
+        var d8 = digits(t);
+        if (id === 'fBirthY' && d8.length === 8) {
+          ev.preventDefault();
+          $('fBirthY').value = d8.slice(0, 4); $('fBirthM').value = d8.slice(4, 6); $('fBirthD').value = d8.slice(6, 8);
+        }
+      });
+    });
+
     // 세그먼트 버튼
     document.addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('.seg button') : null;
@@ -2018,7 +2096,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
         if (host.id === 'genderSeg') { state.data.emergency.gender = v; setSeg('genderSeg', v); }
         return;
       }
-      var chip = ev.target.closest ? ev.target.closest('.stepchip') : null;
+      var chip = ev.target.closest ? ev.target.closest('.step-item button') : null;
       if (chip && !chip.disabled) { goStep(Number(chip.getAttribute('data-step'))); return; }
       var nx = ev.target.closest ? ev.target.closest('[data-next]') : null;
       if (nx) { nextStep(Number(nx.getAttribute('data-next'))); return; }

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>360px 점검 (임시)</title>
+<style>
+  html,body{margin:0;padding:0;background:#9aa0a6}
+  #wrap{display:flex;justify-content:center}
+  iframe{display:block;width:360px;height:780px;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="f" title="360px 검사"></iframe></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var src = q.get('src') || 'index.html';
+  var h = q.get('h');
+  var f = document.getElementById('f');
+  if (h) f.style.height = h + 'px';
+  if (q.get('nobuster') !== '1') src += (src.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
+  f.src = src;
+})();
+</script>
+</body>
+</html>
