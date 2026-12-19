@@ -97,8 +97,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:2px sol
 
 /* ---------- 홈 ---------- */
 .hero{padding-top:20px}
-.kicker{margin:0;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em}
-.hero h2{margin:4px 0 0;font-family:var(--serif);font-size:clamp(23px,5.2vw,30px);line-height:1.3;letter-spacing:-.01em;font-weight:700}
+.hero h2{margin:0;font-family:var(--serif);font-size:clamp(23px,5.2vw,30px);line-height:1.3;letter-spacing:-.01em;font-weight:700}
+.home-admin{margin:16px 0 0;text-align:right;font-size:12px}
+.home-admin a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
 .hero h2 span{display:inline-block}
 .doc-list{list-style:none;margin:14px 0 0;padding:0;border:1px solid var(--line-strong);border-radius:0}
 .doc-list li{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-top:1px solid var(--line);background:#fff;font-size:14.5px;font-weight:600}
@@ -384,10 +385,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 <div id="viewHome" class="view on no-print">
   <div class="wrap">
     <section class="card hero">
-      <p class="kicker">초1 · 2학년 맞춤형교실</p>
       <h2>2027학년도 맞춤형교실<br><span>전자동의서 · 서약서</span></h2>
-      <p class="lead">5종 서류를 한 번에 작성하고 제출합니다. <b>공통 정보는 한 번만 입력</b>하면 모든 서류에 자동으로 반영되고, <b>서명도 한 번</b>만 하면 됩니다.</p>
-      <div class="notice" id="homeNotice">※ 2027학년도 시간표 확정 시 시트에서 수정하면 웹에 바로 반영됩니다.</div>
       <ul class="doc-list">
         <li><b>①</b><span>참여 희망 확인서 <small>· 반별 시간표 · 요일별 참여 체크</small></span></li>
         <li><b>②</b><span>맞춤형 교실 이용자 안전지도 준수사항 <small>· 출결·귀가·질병·기타 확인</small></span></li>
@@ -412,6 +410,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
       <div id="lkMsg" class="msg"></div>
       <div id="lkResult" hidden></div>
     </section>
+    <p class="home-admin"><a href="?admin=1">관리자</a></p>
   </div>
 </div>
 
@@ -914,7 +913,6 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     document.title = c.semester + ' 대곡초 맞춤형교실 전자동의서·서약서';
     $('topTitle').textContent = c.semester + ' 맞춤형교실 전자동의서·서약서';
     $('topSem').textContent = c.semester;
-    $('homeNotice').textContent = '※ ' + c.yearLabel + ' 시간표 확정 시 시트에서 수정하면 웹에 바로 반영됩니다';
     $('wizNotice').textContent = '※ ' + c.yearLabel + ' 시간표 확정 시 시트에서 수정하면 웹에 바로 반영됩니다';
     $('cfgSemester').textContent = c.semester;
     $('pvYear').textContent = c.yearLabel;
@@ -1236,7 +1234,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     ['viewHome', 'viewWizard', 'viewDone', 'viewAdmin', 'viewPrint'].forEach(function (v) {
       var e = $(v); if (e) e.classList.toggle('on', v === id);
     });
-    $('topbar').style.display = (id === 'viewPrint' || id === 'viewAdmin') ? 'none' : '';
+    $('topbar').style.display = (id === 'viewPrint' || id === 'viewAdmin' || id === 'viewHome') ? 'none' : '';
     window.scrollTo(0, 0);
   }
 
