@@ -139,17 +139,18 @@ table.tt td.tt-prog{white-space:pre-line;font-weight:600}
 .sub-h{margin:20px 0 2px;padding-bottom:5px;border-bottom:1px solid var(--line-strong);font-size:15.5px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .sub-h small{font-size:12.5px;font-weight:500;color:var(--muted)}
 
-/* 참여 체크 그리드 */
-.join-grid{display:grid;gap:8px;margin-top:12px}
-.join-row{border:1px solid var(--line);padding:10px 11px;background:#fff}
-.join-label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:7px}
-.join-label b{font-size:15px;color:var(--ink)}
-.join-label span{font-size:12.5px;color:var(--muted)}
-.join-days{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.day-chip{border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:6px 0;min-height:48px;font-weight:700;font-size:15px;color:var(--ink-2);text-align:center;line-height:1.15}
-.day-chip small{display:block;font-size:9.5px;font-weight:500;color:#888;margin-top:2px}
-.day-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.day-chip.on small{color:rgba(255,255,255,.85)}
+/* 시간표 블록 · 맞춤형반 신청 버튼 */
+.tt-block{margin-top:16px}
+.tt-block .tt-scroll{margin-top:0}
+.tt-intro{margin-top:10px}
+.tt-guide{display:block;font-size:11px;font-weight:600;color:#444;margin-top:2px;line-height:1.3;letter-spacing:0}
+table.tt tr.tt-join th.tt-join-h{font-size:10px;letter-spacing:-.04em;background:#fafafa;color:var(--ink-2);font-weight:700}
+table.tt td.tt-join-td{padding:3px 1px}
+.tt-join-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;min-height:46px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;color:var(--ink);padding:2px 0;line-height:1.1}
+.tt-join-btn b{font-size:13px;font-weight:800}
+.tt-join-btn small{font-size:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tt-join-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tt-join-btn.on small{color:#fff}
 .join-sum{margin-top:12px;padding:9px 11px;border:1px solid var(--line-strong);background:#fff;font-size:13.5px;color:var(--ink);font-weight:600}
 .join-sum b{font-weight:800}
 
@@ -179,6 +180,14 @@ table.tt td.tt-prog{white-space:pre-line;font-weight:600}
 .m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 .m-btn{border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:8px 4px;min-height:46px;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.25}
 .m-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+/* 귀가 희망 시각 입력: 빠른 선택 + 시·분 드롭다운 (시계 다이얼 없음) */
+.time-pick{display:block}
+.tq-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tq-btn{border:1px solid var(--line);background:#fff;border-radius:var(--radius);min-height:44px;padding:6px 2px;font-size:15px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.2}
+.tq-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tsel-row{display:flex;align-items:center;gap:6px;margin-top:6px}
+.tsel-row select{flex:1;width:auto;min-width:0;padding:8px 10px}
+.tsel-row .tunit{flex:none;font-size:13.5px;font-weight:700;color:var(--ink-2)}
 .day-fields{margin-top:2px}
 .hint{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
 .empty-note{padding:12px 13px;border:1px dashed var(--line);background:#fff;color:var(--ink-2);font-size:14px}
@@ -354,6 +363,12 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
   table.tt .tt-title{font-size:11.5px;padding:4px}
   table.tt thead th{font-size:9.3px}
   table.tt td.tt-prog{word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.04em}
+  table.tt .tt-title .tt-guide{font-size:9.8px}
+  table.tt tr.tt-join th.tt-join-h{font-size:9px}
+  table.tt td.tt-join-td{padding:2.5px 1px}
+  .tt-join-btn{min-height:44px}
+  .tt-join-btn b{font-size:12px}
+  .tt-join-btn small{font-size:8.4px}
   .tt-scroll{overflow-x:auto}
 }
 
@@ -422,7 +437,6 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
       <div class="progressline" id="progressLine">1 / 7 단계</div>
     </div>
     <div class="stepper" id="stepper"></div>
-    <div class="notice" id="wizNotice">※ 2027학년도 시간표 확정 시 시트에서 수정하면 웹에 바로 반영됩니다</div>
 
     <div id="editBanner" class="notice" hidden></div>
 
@@ -456,12 +470,10 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
         <span>학기</span>
         <div class="em-summary"><b id="cfgSemester">2027학년도 1학기</b></div>
       </div>
+      <p class="hint tt-intro">이 전자동의서로는 <b>맞춤형반</b> 참여 신청만 받습니다. 아래 <b>맞춤형반</b> 시간표에서 참여할 요일의 <b>신청</b> 버튼을 눌러 주세요.</p>
       <div id="timeTables"></div>
       <ul class="notes" id="cfgNotes"></ul>
-      <h3 class="sub-h">요일별 참여 체크 <small>실제로 참여 가능한 시간만 체크해 주세요 (한 달 단위로 변경 가능)</small></h3>
-      <p class="hint">맞춤형교실을 선택한 경우 같은 시간대 방과후교실에 참여할 수 없습니다. 반과 요일을 확인해 체크해 주세요.</p>
-      <div id="joinGrid" class="join-grid"></div>
-      <div class="join-sum" id="joinSum">선택한 반·요일: <b>아직 선택하지 않았습니다.</b></div>
+      <div class="join-sum" id="joinSum">신청한 요일: <b>아직 신청하지 않았습니다.</b></div>
       <div class="stepstatus" id="st2"></div>
       <div class="stepnav">
         <button type="button" class="btn" data-prev="2">← 이전</button>
@@ -746,6 +758,8 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
   var API_URL = 'https://script.google.com/macros/s/AKfycbxUL8er4UdJKRtRLnzCoE90T6I3UTY2UzF0bpcYHqF9W3K5J7LbYADrAcM06A4fOR1G/exec';
   var DAYS = ['월', '화', '수', '목', '금'];
   var CODES = ['A', 'B', 'C'];
+  var JOIN_CODE = 'B'; // 2027학년도: 전자동의서로 참여 신청을 받는 반은 맞춤형반(B)뿐
+  var QUICK_TIMES = ['14:20', '15:10', '15:20', '16:00'];
   var METHOD_LABELS = { '1': '① 보호자 동행', '2': '② 대리인 동행', '3': '③ 학원차 이용', '4': '④ 자율귀가(학생 스스로)' };
   var METHOD_SHORT = { '1': '①보호자동행', '2': '②대리인동행', '3': '③학원차', '4': '④자율귀가' };
   var SAFETY_KEYS = ['출결', '귀가', '질병', '기타'];
@@ -775,23 +789,23 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
       '▶초1~2학년 대상 맞춤형교실은 정규수업 이후 매일 2시간(차시) 무상으로 운영합니다.',
       '▶맞춤형교실을 선택한 경우에는 같은 시간대 방과후교실에 참여할 수 없으므로 실제로 참여가능한 시간만 (✓) 해 주시기 바랍니다. (한달단위로 변경가능/ 질병으로 인한 특수상항 제외한 중도 입퇴실불가)'
     ],
-    checkLabels: ['A반(돌봄1실 학생만 해당)', 'B반(돌봄아닌 1,2학년 통합)', 'C반(돌봄2실 학생만 해당)'],
+    checkLabels: ['돌봄 1반(돌봄 1반 학생만 수업 해당)', '맞춤형반', '돌봄 2반(돌봄 2반 학생만 수업 해당)'],
     classes: [
-      { code: 'A', name: '1학년 돌봄반(A반)', days: {
+      { code: 'A', name: '돌봄 1반', days: {
         '월': { prog: ['그림책놀이', '그림책놀이', '하교 및 방과후'], teacher: '이지은', place: '돌봄1실' },
         '화': { prog: ['정규수업', '키성장\n요가&체조', '키성장\n요가&체조'], teacher: '최희선', place: '돌봄1실' },
         '수': { prog: ['미술놀이', '미술놀이', '하교 및 방과후'], teacher: '최문선', place: '돌봄1실' },
         '목': { prog: ['정규수업', '키성장\n요가&체조', '키성장\n요가&체조'], teacher: '서희경', place: '달빛관2' },
         '금': { prog: ['정규수업', '한자교실', '한자교실'], teacher: '정혜진', place: '돌봄1실' }
       } },
-      { code: 'B', name: '1,2학년 맞춤형 통합반(B반)', days: {
+      { code: 'B', name: '맞춤형반', days: {
         '월': { prog: ['미술놀이', '미술놀이', '하교 및 방과후'], teacher: '김희정', place: '1-1' },
         '화': { prog: ['정규수업', '전래놀이', '전래놀이'], teacher: '남경화', place: '달빛관2' },
         '수': { prog: ['창의놀이', '창의놀이', '하교 및 방과후'], teacher: '최희선', place: '1-3' },
         '목': { prog: ['정규수업', '그림책놀이', '그림책놀이'], teacher: '이지은', place: '1-4' },
         '금': { prog: ['정규수업', '키성장\n요가&체조', '키성장\n요가&체조'], teacher: '서희경', place: '달빛관2' }
       } },
-      { code: 'C', name: '2학년 돌봄반(C반)', days: {
+      { code: 'C', name: '돌봄 2반', days: {
         '월': { prog: ['신체놀이', '신체놀이', '하교 및 방과후'], teacher: '송유리', place: '달빛관2' },
         '화': { prog: ['정규수업', '창의놀이', '창의놀이'], teacher: '함정임', place: '돌봄2실' },
         '수': { prog: ['전래놀이', '전래놀이', '하교 및 방과후'], teacher: '박정필', place: '달빛관2' },
@@ -913,12 +927,10 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     document.title = c.semester + ' 대곡초 맞춤형교실 전자동의서·서약서';
     $('topTitle').textContent = c.semester + ' 맞춤형교실 전자동의서·서약서';
     $('topSem').textContent = c.semester;
-    $('wizNotice').textContent = '※ ' + c.yearLabel + ' 시간표 확정 시 시트에서 수정하면 웹에 바로 반영됩니다';
     $('cfgSemester').textContent = c.semester;
     $('pvYear').textContent = c.yearLabel;
     $('cfgNotes').innerHTML = c.notes.map(function (n) { return n ? '<li>' + esc(n) + '</li>' : ''; }).join('');
     renderTimeTables();
-    renderJoinGrid();
     renderSafetyList();
     renderReturnCards();
     renderReview();
@@ -945,12 +957,32 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     return rows;
   }
 
+  function classLabelText(ci) {
+    return labelParts(state.config.checkLabels[ci]).main;
+  }
+
+  function classGuideText(ci) {
+    var lp = labelParts(state.config.checkLabels[ci]);
+    return lp.sub || (lp.main + ' 학생만 수업 해당');
+  }
+
+  function joinButtonHTML(code, di) {
+    var day = DAYS[di];
+    var on = !!(state.data.participate[code] && state.data.participate[code][di]);
+    return '<button type="button" class="tt-join-btn' + (on ? ' on' : '') + '" data-join-btn="' + code + '" data-di="' + di + '" aria-pressed="' + on + '" aria-label="' + day + '요일 ' + (on ? '신청 취소' : '신청') + '"><b>' + day + '</b><small>' + (on ? '✓ 신청됨' : '신청') + '</small></button>';
+  }
+
   function timetableTableHTML(cls, forPrint) {
     var times = state.config.times;
     var cells = timetableCells(cls);
+    var code = String(cls.code || '').toUpperCase();
+    var ci = CODES.indexOf(code);
+    var joinable = code === JOIN_CODE;
     var h = '';
     h += '<table class="' + (forPrint ? 'pp-tt' : 'tt') + '">';
-    h += '<thead><tr><th colspan="6" class="tt-title">' + esc(cls.name) + '</th></tr>';
+    var titleHTML = esc(cls.name);
+    if (!forPrint && !joinable && ci >= 0) titleHTML += '<span class="tt-guide">' + esc(classGuideText(ci)) + '</span>';
+    h += '<thead><tr><th colspan="6" class="tt-title">' + titleHTML + '</th></tr>';
     h += '<tr><th class="tt-time">시간</th>' + DAYS.map(function (d) { return '<th>' + d + '</th>'; }).join('') + '</tr></thead><tbody>';
     for (var ti = 0; ti < 3; ti++) {
       h += '<tr><th class="tt-time">' + esc(times[ti]) + '</th>';
@@ -966,6 +998,12 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     h += '<tr><th class="tt-meta">장소</th>' + DAYS.map(function (d) {
       var day = cls.days[d] || {}; return '<td>' + esc(day.place || '') + '</td>';
     }).join('') + '</tr>';
+    if (!forPrint && joinable) {
+      // 요일별 신청 버튼을 시간표 표 안(하단 행)에 함께 둔다
+      h += '<tr class="tt-join"><th class="tt-meta tt-join-h">신청</th>' + DAYS.map(function (d, di) {
+        return '<td class="tt-join-td">' + joinButtonHTML(cls.code, di) + '</td>';
+      }).join('') + '</tr>';
+    }
     h += '</tbody></table>';
     return h;
   }
@@ -974,49 +1012,32 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     var host = $('timeTables');
     if (!host) return;
     host.innerHTML = state.config.classes.map(function (cls) {
-      return '<div class="tt-scroll">' + timetableTableHTML(cls, false) + '</div>';
+      return '<div class="tt-block"><div class="tt-scroll">' + timetableTableHTML(cls, false) + '</div></div>';
     }).join('');
+    renderJoinSummary();
   }
 
-  /* ======================= 참여 체크 그리드 ======================= */
+  /* ======================= 참여 신청(맞춤형반) ======================= */
   function labelParts(label) {
     var m = String(label || '').match(/^\s*([^(]+?)\s*\(([^)]*)\)\s*$/);
     if (m) return { main: m[1], sub: m[2] };
     return { main: String(label || ''), sub: '' };
   }
 
-  function renderJoinGrid() {
-    var host = $('joinGrid');
-    if (!host) return;
-    var d = state.data;
-    host.innerHTML = CODES.map(function (code, ci) {
-      var lp = labelParts(state.config.checkLabels[ci]);
-      var chips = DAYS.map(function (day, di) {
-        var on = !!d.participate[code][di];
-        return '<button type="button" class="day-chip' + (on ? ' on' : '') + '" data-code="' + code + '" data-di="' + di + '" aria-pressed="' + on + '">' + day + '<small>' + (on ? '참여' : '선택') + '</small></button>';
-      }).join('');
-      return '<div class="join-row"><div class="join-label"><b>' + esc(lp.main) + '</b><span>' + esc(lp.sub) + '</span></div><div class="join-days">' + chips + '</div></div>';
-    }).join('');
-    renderJoinSummary();
-  }
-
   function participatingDays() {
     var out = [];
-    for (var di = 0; di < 5; di++) {
-      var any = false;
-      for (var ci = 0; ci < 3; ci++) if (state.data.participate[CODES[ci]][di]) any = true;
-      if (any) out.push(di);
-    }
+    var arr = state.data.participate[JOIN_CODE] || [];
+    for (var di = 0; di < 5; di++) if (arr[di]) out.push(di);
     return out;
   }
 
   function joinSummaryParts() {
     var parts = [];
-    CODES.forEach(function (code, ci) {
-      var ds = [];
-      for (var di = 0; di < 5; di++) if (state.data.participate[code][di]) ds.push(DAYS[di]);
-      if (ds.length) parts.push({ code: code, label: labelParts(state.config.checkLabels[ci]).main, days: ds });
-    });
+    var ci = CODES.indexOf(JOIN_CODE);
+    var arr = state.data.participate[JOIN_CODE] || [];
+    var ds = [];
+    for (var di = 0; di < 5; di++) if (arr[di]) ds.push(DAYS[di]);
+    if (ds.length) parts.push({ code: JOIN_CODE, label: classLabelText(ci), days: ds });
     return parts;
   }
 
@@ -1024,8 +1045,16 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     var el = $('joinSum');
     if (!el) return;
     var parts = joinSummaryParts();
-    if (!parts.length) { el.innerHTML = '선택한 반·요일: <b>아직 선택하지 않았습니다.</b>'; return; }
-    el.innerHTML = '선택한 반·요일: <b>' + parts.map(function (p) { return esc(p.label) + ' ' + esc(p.days.join('·')); }).join(' / ') + '</b>';
+    if (!parts.length) { el.innerHTML = '신청한 요일: <b>아직 신청하지 않았습니다.</b>'; return; }
+    el.innerHTML = '신청한 요일: <b>' + parts.map(function (p) { return esc(p.label) + ' ' + esc(p.days.join('·')); }).join(' / ') + '</b>';
+  }
+
+  // 시트의 참여반 값(예: "B반(수,목)")을 현재 반 이름(맞춤형반)으로 바꿔 표시
+  function prettyJoinSummary(s) {
+    return String(s || '').replace(/([ABC])반\(([^)]*)\)/g, function (m0, code, days) {
+      var ci = CODES.indexOf(String(code).toUpperCase());
+      return (ci >= 0 ? classLabelText(ci) : code + '반') + '(' + days + ')';
+    });
   }
 
   /* ======================= 안전지도 ======================= */
@@ -1053,10 +1082,38 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
 
   function dayClassBadges(di) {
     var out = [];
-    CODES.forEach(function (code, ci) {
-      if (state.data.participate[code][di]) out.push('<span class="badge">' + esc(labelParts(state.config.checkLabels[ci]).main) + '</span>');
-    });
+    var ci = CODES.indexOf(JOIN_CODE);
+    if (state.data.participate[JOIN_CODE][di]) out.push('<span class="badge">' + esc(classLabelText(ci)) + '</span>');
     return out.join('');
+  }
+
+  function normTime(t) {
+    var m = String(t || '').match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return '15:20';
+    var hh = Math.max(0, Math.min(23, Number(m[1])));
+    var mm = Math.max(0, Math.min(59, Number(m[2])));
+    return pad2(hh) + ':' + pad2(mm);
+  }
+
+  // 귀가 희망 시각: 안드로이드 시계 다이얼(input type=time) 대신 빠른 선택 버튼 + 시·분 드롭다운
+  function timePickerHTML(di, cur) {
+    var tv = normTime(cur);
+    var hh = tv.slice(0, 2), mm = tv.slice(3, 5);
+    var hours = '', mins = '';
+    for (var h = 0; h < 24; h++) { var hs = pad2(h); hours += '<option value="' + hs + '"' + (hs === hh ? ' selected' : '') + '>' + hs + '</option>'; }
+    for (var mi = 0; mi < 60; mi++) { var ms = pad2(mi); mins += '<option value="' + ms + '"' + (ms === mm ? ' selected' : '') + '>' + ms + '</option>'; }
+    var quick = QUICK_TIMES.map(function (t) {
+      var on = tv === t;
+      return '<button type="button" class="tq-btn' + (on ? ' on' : '') + '" data-tq="' + t + '" data-di="' + di + '" aria-pressed="' + on + '">' + t + '</button>';
+    }).join('');
+    return '<div class="time-pick" data-di="' + di + '">' +
+      '<div class="tq-row" role="group" aria-label="자주 쓰는 하교 시각">' + quick + '</div>' +
+      '<div class="tsel-row">' +
+      '<select class="tsel" id="rpHour_' + di + '" data-di="' + di + '" aria-label="귀가 희망 시각 시(24시간제)">' + hours + '</select><span class="tunit">시</span>' +
+      '<select class="tsel" id="rpMin_' + di + '" data-di="' + di + '" aria-label="귀가 희망 시각 분">' + mins + '</select><span class="tunit">분</span>' +
+      '</div>' +
+      '<input type="hidden" id="rpTime_' + di + '" value="' + tv + '">' +
+      '</div>';
   }
 
   function renderReturnCards() {
@@ -1064,7 +1121,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     if (!host) return;
     var days = participatingDays();
     if (!days.length) {
-      host.innerHTML = '<div class="empty-note">참여 요일이 아직 없습니다. <b>② 참여 희망 확인서</b>에서 참여할 반과 요일을 먼저 선택해 주세요.</div>';
+      host.innerHTML = '<div class="empty-note">신청한 요일이 아직 없습니다. <b>② 참여 희망 확인서</b>의 <b>맞춤형반</b> 시간표에서 참여할 요일을 먼저 신청해 주세요.</div>';
       return;
     }
     var html = '';
@@ -1090,7 +1147,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
         '<div class="day-head"><b>' + day + '요일</b>' + dayClassBadges(di) + (m ? '' : '<span class="badge gray">귀가 방법 선택</span>') + '</div>' +
         '<div class="m-grid">' + chips + '</div>' +
         '<div class="day-fields">' +
-        '<div class="grid2"><label class="fld"><span>귀가 희망 시각 <em>*</em></span><input type="time" id="rpTime_' + di + '" value="' + esc(rp.time || '15:20') + '"></label>' +
+        '<div class="grid2"><div class="fld"><span>귀가 희망 시각 <em>*</em></span>' + timePickerHTML(di, rp.time) + '</div>' +
         '<label class="fld"><span>비고(사유)</span><input type="text" id="rpNote_' + di + '" value="' + esc(rp.note || '') + '" placeholder="예: 학원 시간, 가족 사정" maxlength="120" autocomplete="off"></label></div>' +
         compHtml + extra +
         '</div></div>';
@@ -1246,7 +1303,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     Array.prototype.forEach.call(document.querySelectorAll('.step'), function (s) {
       s.hidden = String(s.getAttribute('data-step')) !== String(n);
     });
-    if (n === 2) { renderJoinGrid(); }
+    if (n === 2) { renderTimeTables(); }
     if (n === 3) { renderSafetyList(); }
     if (n === 4) { renderReturnCards(); }
     if (n === 5) { syncDelegateFromReturn(); renderDelegate(); }
@@ -1333,7 +1390,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     $('fName').value = d.name || '';
     $('fGuardian').value = d.guardian || '';
     $('fPhone').value = d.phone || '';
-    renderJoinGrid();
+    renderTimeTables();
     renderSafetyList();
     renderReturnCards();
     $('fAvoidMed').value = d.avoidMed || '';
@@ -1361,6 +1418,8 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
         var arr = x.participate[code];
         if (arr) for (var i = 0; i < 5; i++) d.participate[code][i] = !!arr[i];
       });
+      // 2027학년도 전자동의서 신청은 맞춤형반(JOIN_CODE)만 받는다
+      CODES.forEach(function (code) { if (code !== JOIN_CODE) d.participate[code] = [false, false, false, false, false]; });
     }
     if (x.safety) SAFETY_KEYS.forEach(function (k) { d.safety[k] = !!x.safety[k]; });
     if (x.returnPlan) {
@@ -1404,7 +1463,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
       return '';
     }
     if (n === 2) {
-      if (!participatingDays().length) return '참여할 반과 요일을 하나 이상 선택해 주세요.';
+      if (!participatingDays().length) return '맞춤형반 시간표에서 참여할 요일을 하나 이상 신청해 주세요.';
       return '';
     }
     if (n === 3) {
@@ -1417,7 +1476,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
         var day = DAYS[days[k]];
         var rp = d.returnPlan[day];
         if (!rp || !rp.method) return day + '요일 귀가 방법을 선택해 주세요.';
-        if (!rp.time) return day + '요일 귀가 희망 시각을 입력해 주세요.';
+        if (!rp.time || !/^\d{2}:\d{2}$/.test(rp.time)) return day + '요일 귀가 희망 시각을 선택해 주세요.';
         if (rp.method === '2' && !rp.compName) return day + '요일 대리인 동행자 성명을 입력해 주세요.';
         if (rp.method === '3' && !rp.compName) return day + '요일 학원명을 입력해 주세요.';
         if ((rp.method === '2' || rp.method === '3') && digits(rp.compPhone).length < 8) return day + '요일 동행자 연락처를 입력해 주세요.';
@@ -1937,13 +1996,11 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
   }
 
   function joinSummaryPartsFrom(d) {
-    var parts = [];
-    CODES.forEach(function (code, ci) {
-      var ds = [];
-      for (var di = 0; di < 5; di++) if (d.participate[code][di]) ds.push(DAYS[di]);
-      if (ds.length) parts.push(labelParts(state.config.checkLabels[ci]).main + ' ' + ds.join('·'));
-    });
-    return parts.join(' / ');
+    var ci = CODES.indexOf(JOIN_CODE);
+    var arr = (d.participate && d.participate[JOIN_CODE]) || [];
+    var ds = [];
+    for (var di = 0; di < 5; di++) if (arr[di]) ds.push(DAYS[di]);
+    return ds.length ? (classLabelText(ci) + ' ' + ds.join('·')) : '';
   }
 
   /* ======================= 관리자 ======================= */
@@ -2025,7 +2082,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
     $('adminEmpty').hidden = list.length > 0;
     $('adminList').innerHTML = list.map(function (it) {
       var chips = [];
-      chips.push('<span class="badge">참여 ' + esc(it.joinSummary || '-') + '</span>');
+      chips.push('<span class="badge">참여 ' + esc(prettyJoinSummary(it.joinSummary || '-')) + '</span>');
       chips.push('<span class="badge ' + (it.privacy === '예' ? 'ok' : 'gray') + '">개인정보 ' + esc(it.privacy || '-') + '</span>');
       chips.push('<span class="badge ' + (it.delegate === '있음' ? '' : 'gray') + '">위임장 ' + esc(it.delegate || '-') + '</span>');
       if (it.hasSig) chips.push('<span class="badge ok">서명 ✓</span>');
@@ -2115,12 +2172,25 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
       }
       var go = ev.target.closest ? ev.target.closest('[data-goto]') : null;
       if (go) { goStep(Number(go.getAttribute('data-goto'))); return; }
-      var dc = ev.target.closest ? ev.target.closest('.day-chip') : null;
-      if (dc && dc.hasAttribute('data-code')) {
+      var jb = ev.target.closest ? ev.target.closest('.tt-join-btn') : null;
+      if (jb) {
         capture();
-        var code = dc.getAttribute('data-code'), di = Number(dc.getAttribute('data-di'));
-        state.data.participate[code][di] = !state.data.participate[code][di];
-        renderJoinGrid();
+        var jcode = jb.getAttribute('data-join-btn'), jdi = Number(jb.getAttribute('data-di'));
+        if (jcode === JOIN_CODE) {
+          state.data.participate[jcode][jdi] = !state.data.participate[jcode][jdi];
+          renderTimeTables();
+          var stj = $('st2'); if (stj && stj.textContent) { stj.textContent = ''; stj.className = 'stepstatus'; }
+        }
+        return;
+      }
+      var tq = ev.target.closest ? ev.target.closest('.tq-btn') : null;
+      if (tq) {
+        capture();
+        var tdi = Number(tq.getAttribute('data-di'));
+        var trp = ensureReturnPlan(tdi);
+        trp.time = tq.getAttribute('data-tq');
+        renderReturnCards();
+        var stq = $('st4'); if (stq && stq.textContent) { stq.textContent = ''; stq.className = 'stepstatus'; }
         return;
       }
       var mb = ev.target.closest ? ev.target.closest('.m-btn') : null;
@@ -2146,6 +2216,26 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
       }
       var itemBtn = ev.target.closest ? ev.target.closest('[data-itemid]') : null;
       if (itemBtn) { adminOpen(itemBtn.getAttribute('data-itemid')); return; }
+    });
+
+    // 귀가 희망 시각: 시·분 드롭다운(안드로이드 시계 다이얼 없이 직접 선택)
+    document.addEventListener('change', function (ev) {
+      var sel = ev.target;
+      if (!sel || !sel.classList || !sel.classList.contains('tsel')) return;
+      var di = Number(sel.getAttribute('data-di'));
+      var hEl = $('rpHour_' + di), mEl = $('rpMin_' + di), hid = $('rpTime_' + di);
+      if (!hEl || !mEl || !hid) return;
+      var v = pad2(Number(hEl.value)) + ':' + pad2(Number(mEl.value));
+      hid.value = v;
+      var day = DAYS[di];
+      var rp = state.data.returnPlan[day] || ensureReturnPlan(di);
+      rp.time = v;
+      var box = sel.closest('.time-pick');
+      if (box) Array.prototype.forEach.call(box.querySelectorAll('.tq-btn'), function (b) {
+        var on = b.getAttribute('data-tq') === v;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var st4 = $('st4'); if (st4 && st4.textContent) { st4.textContent = ''; st4.className = 'stepstatus'; }
     });
 
     $('allChkBtn').addEventListener('click', function () {
