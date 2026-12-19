@@ -1223,7 +1223,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
   }
 
   /* ======================= 응급처치 ======================= */
-  function pad2(s) { s = String(s || ''); return s.length < 2 ? '0' + s : s; }
+  function pad2(s) { s = String(s === undefined || s === null ? '' : s); return s.length < 2 ? '0' + s : s; }
   function setBirthInputs(iso) {
     var m = String(iso || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
     $('fBirthY').value = m ? m[1] : '';
@@ -2225,7 +2225,7 @@ canvas#sigCanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-act
       var di = Number(sel.getAttribute('data-di'));
       var hEl = $('rpHour_' + di), mEl = $('rpMin_' + di), hid = $('rpTime_' + di);
       if (!hEl || !mEl || !hid) return;
-      var v = pad2(Number(hEl.value)) + ':' + pad2(Number(mEl.value));
+      var v = pad2(hEl.value) + ':' + pad2(mEl.value);
       hid.value = v;
       var day = DAYS[di];
       var rp = state.data.returnPlan[day] || ensureReturnPlan(di);
